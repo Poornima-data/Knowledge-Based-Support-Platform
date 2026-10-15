@@ -1,0 +1,249 @@
+{
+  "info": {
+    "_postman_id": "a9b8c7d6-e5f4-4321-abcd-ef0123456789",
+    "name": "Customer Service Knowledge-Based Resolution Platform",
+    "description": "Complete Postman collection for MCA Project MVP APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Agent Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"agent_john\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Customer Management",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Michael Scott\",\n  \"email\": \"michael@dundermifflin.com\",\n  \"phone\": \"+1-555-0999\",\n  \"company\": \"Dunder Mifflin Paper Co\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Knowledge Articles",
+      "item": [
+        {
+          "name": "Get All Articles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/articles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "articles"]
+            }
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/articles/categories",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "articles", "categories"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Support Requests (Tickets & Classification)",
+      "item": [
+        {
+          "name": "Create Support Ticket (Triggers Rule Classification)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"title\": \"Payment was deducted from bank account but order failed\",\n  \"description\": \"I was trying to checkout on the portal. Money was debited from my debit card, but the website displayed order failed and no confirmation email received.\",\n  \"product\": \"Checkout Portal\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/tickets",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "tickets"]
+            }
+          }
+        },
+        {
+          "name": "Get All Tickets",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/tickets",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "tickets"]
+            }
+          }
+        },
+        {
+          "name": "Get Ticket By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/tickets/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "tickets", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Recommendation Engine (Viva Highlight)",
+      "item": [
+        {
+          "name": "Get Ranked Recommendations with Relevance Scores",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/tickets/1/recommendations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "tickets", "1", "recommendations"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Resolution & Feedback",
+      "item": [
+        {
+          "name": "Resolve Support Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketId\": 1,\n  \"agentId\": 1,\n  \"articleId\": 1,\n  \"solutionApplied\": \"Verified bank transaction ID in Payment Gateway logs. Synced database order state and issued order receipt to customer.\",\n  \"outcome\": \"SUCCESS\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/resolutions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "resolutions"]
+            }
+          }
+        },
+        {
+          "name": "Get Resolution for Ticket",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/resolutions/ticket/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "resolutions", "ticket", "1"]
+            }
+          }
+        },
+        {
+          "name": "Submit Article Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resolutionId\": 1,\n  \"articleId\": 1,\n  \"useful\": true,\n  \"rating\": 5,\n  \"comments\": \"The manual sync procedure in the article resolved the issue within 2 minutes!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/resolutions/feedback",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "resolutions", "feedback"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Analytics",
+      "item": [
+        {
+          "name": "Get Summary Analytics Dashboard",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/analytics/summary",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "analytics", "summary"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

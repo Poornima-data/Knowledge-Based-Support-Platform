@@ -25,3 +25,20 @@ out.txt
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Python virtual environments and cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database exports and backups
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+
+# Build and generated files
+coverage/
+
